@@ -1,0 +1,70 @@
+/**
+ * @param {number} k
+ * @param {number[]} nums
+ */
+var KthLargest = function(k, nums) {
+    this.k = k;
+    this.heap = []; // 维护一个大小为 k 的最小堆，堆顶就是第 k 大元素
+
+    // 初始化堆
+    for (const num of nums) {
+        this.add(num);
+    }
+};
+
+/** 
+ * @param {number} val
+ * @return {number}
+ */
+KthLargest.prototype.add = function(val) {
+    // 堆未满，直接加入
+    if (this.heap.length < this.k) {
+        this.heap.push(val);
+        this.bubbleUp(this.heap.length - 1);
+    } else {
+        // 堆已满，且 val 大于堆顶，替换堆顶并调整
+        if (val > this.heap[0]) {
+            this.heap[0] = val;
+            this.bubbleDown(0);
+        }
+    }
+    // 堆顶就是第 k 大元素
+    return this.heap[0];
+};
+
+// 堆上浮操作
+KthLargest.prototype.bubbleUp = function(index) {
+    while (index > 0) {
+        const parent = Math.floor((index - 1) / 2);
+        if (this.heap[parent] <= this.heap[index]) break;
+        [this.heap[parent], this.heap[index]] = [this.heap[index], this.heap[parent]];
+        index = parent;
+    }
+};
+
+// 堆下沉操作
+KthLargest.prototype.bubbleDown = function(index) {
+    const length = this.heap.length;
+    while (true) {
+        let left = 2 * index + 1;
+        let right = 2 * index + 2;
+        let smallest = index;
+
+        if (left < length && this.heap[left] < this.heap[smallest]) {
+            smallest = left;
+        }
+        if (right < length && this.heap[right] < this.heap[smallest]) {
+            smallest = right;
+        }
+        if (smallest === index) break;
+
+        [this.heap[index], this.heap[smallest]] = [this.heap[smallest], this.heap[index]];
+        index = smallest;
+    }
+};
+
+/** 
+ * Your KthLargest object will be instantiated and called as such:
+ * var obj = new KthLargest(k, nums)
+ * var param_1 = obj.add(val)
+ */

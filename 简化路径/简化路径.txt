@@ -1,0 +1,27 @@
+/**
+ * @param {string} path
+ * @return {string}
+ */
+var simplifyPath = function(path) {
+    const stack = [];
+    // 按 '/' 分割路径，过滤空字符串（处理连续斜杠）
+    const parts = path.split('/').filter(p => p !== '');
+
+    for (const part of parts) {
+        if (part === '.') {
+            // 当前目录，直接跳过
+            continue;
+        } else if (part === '..') {
+            // 上一级目录，栈非空则弹出栈顶
+            if (stack.length > 0) {
+                stack.pop();
+            }
+        } else {
+            // 普通目录/文件名，入栈
+            stack.push(part);
+        }
+    }
+
+    // 拼接成规范路径，根目录为 '/'
+    return '/' + stack.join('/');
+};

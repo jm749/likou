@@ -1,0 +1,35 @@
+var canFinish = function(numCourses, prerequisites) {
+    // 1. 构建邻接表和入度表
+    const adj = new Array(numCourses).fill(0).map(() => []);
+    const inDegree = new Array(numCourses).fill(0);
+    
+    for (const [course, pre] of prerequisites) {
+        adj[pre].push(course); // pre 是 course 的前置课程，pre -> course
+        inDegree[course]++;
+    }
+    
+    // 2. 初始化队列，加入入度为0的课程
+    const queue = [];
+    for (let i = 0; i < numCourses; i++) {
+        if (inDegree[i] === 0) {
+            queue.push(i);
+        }
+    }
+    
+    // 3. BFS遍历
+    let count = 0;
+    while (queue.length > 0) {
+        const curr = queue.shift();
+        count++; // 统计已学习的课程数
+        
+        for (const next of adj[curr]) {
+            inDegree[next]--;
+            if (inDegree[next] === 0) {
+                queue.push(next);
+            }
+        }
+    }
+    
+    // 4. 判断是否能学完所有课程
+    return count === numCourses;
+};

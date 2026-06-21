@@ -1,0 +1,20 @@
+var maxSlidingWindow = function(nums, k) {
+    const res = [];
+    const deque = []; // 存下标，单调递减
+    for(let i = 0; i < nums.length; i++) {
+        // 1. 队尾小于当前值的全部弹出，维持递减
+        while(deque.length && nums[deque[deque.length - 1]] <= nums[i]) {
+            deque.pop();
+        }
+        deque.push(i);
+        // 2. 队首下标超出窗口范围，移除
+        while(deque[0] <= i - k) {
+            deque.shift();
+        }
+        // 3. 形成完整窗口后，记录最大值
+        if(i >= k - 1) {
+            res.push(nums[deque[0]]);
+        }
+    }
+    return res;
+};

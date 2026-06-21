@@ -1,0 +1,21 @@
+/**
+ * @param {string} s
+ * @param {number} numRows
+ * @return {string}
+ */
+var convert = function(s, numRows) {
+    if(numRows === 1) return s;
+    const rows = new Array(numRows).fill('');
+    let row = 0;
+    let step = 1; // 1向下，-1向上
+
+    for(const char of s) {
+        rows[row] += char;
+        row += step;
+        // 触达边界反转方向
+        if(row === 0 || row === numRows - 1) {
+            step = -step;
+        }
+    }
+    return rows.join('');
+};

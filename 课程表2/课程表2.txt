@@ -1,0 +1,36 @@
+var findOrder = function(numCourses, prerequisites) {
+    // 1. 构建邻接表和入度数组
+    const adj = new Array(numCourses).fill(0).map(() => []);
+    const inDegree = new Array(numCourses).fill(0);
+    
+    for (const [course, pre] of prerequisites) {
+        adj[pre].push(course); // pre -> course：学习course前必须先学pre
+        inDegree[course]++;
+    }
+    
+    // 2. 初始化队列，加入所有入度为0的课程
+    const queue = [];
+    for (let i = 0; i < numCourses; i++) {
+        if (inDegree[i] === 0) {
+            queue.push(i);
+        }
+    }
+    
+    // 3. BFS 拓扑排序
+    const result = [];
+    while (queue.length > 0) {
+        const curr = queue.shift();
+        result.push(curr); // 加入拓扑序列
+        
+        // 更新后续课程的入度
+        for (const next of adj[curr]) {
+            inDegree[next]--;
+            if (inDegree[next] === 0) {
+                queue.push(next);
+            }
+        }
+    }
+    
+    // 4. 判断是否能完成所有课程
+    return result.length === numCourses ? result : [];
+};

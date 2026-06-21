@@ -1,0 +1,41 @@
+var networkDelayTime = function(times, n, k) {
+    // 1. 构建邻接表
+    const graph = new Array(n + 1).fill(0).map(() => []);
+    for (const [u, v, w] of times) {
+        graph[u].push([v, w]);
+    }
+
+    // 2. 初始化距离数组，无穷大表示不可达
+    const dist = new Array(n + 1).fill(Infinity);
+    dist[k] = 0; // 源点到自身的距离为0
+
+    // 3. 优先队列：[当前距离, 节点]，按距离升序排列
+    const heap = [[0, k]];
+
+    while (heap.length > 0) {
+        // 取出当前距离源点最近的节点
+        const [currentDist, u] = heap.shift();
+
+        // 如果当前距离大于已知最短距离，跳过
+        if (currentDist > dist[u]) continue;
+
+        // 松弛所有出边
+        for (const [v, w] of graph[u]) {
+            if (dist[v] > dist[u] + w) {
+                dist[v] = dist[u] + w;
+                heap.push([dist[v], v]);
+                // 手动维护堆（简单实现，实际项目建议用库）
+                heap.sort((a, b) => a[0] - b[0]);
+            }
+        }
+    }
+
+    // 4. 找到最大距离，判断是否所有节点可达
+    let maxTime = 0;
+    for (let i = 1; i <= n; i++) {
+        if (dist[i] === Infinity) return -1;
+        maxTime = Math.max(maxTime, dist[i]);
+    }
+
+    return maxTime;
+};

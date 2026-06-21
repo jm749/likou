@@ -1,0 +1,23 @@
+/**
+ * @param {string} num
+ * @param {number} k
+ * @return {string}
+ */
+var removeKdigits = function(num, k) {
+    const stack = [];
+    // 构建单调递增栈
+    for (const digit of num) {
+        // 可以删除且栈顶更大，弹出
+        while (k > 0 && stack.length && stack[stack.length - 1] > digit) {
+            stack.pop();
+            k--;
+        }
+        stack.push(digit);
+    }
+    // 剩余删除次数，截末尾k位
+    if (k > 0) stack.splice(stack.length - k, k);
+    // 去除前导0
+    let res = stack.join('').replace(/^0+/, '');
+    // 空串返回"0"
+    return res === '' ? '0' : res;
+};

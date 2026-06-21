@@ -1,0 +1,39 @@
+var calcEquation = function(equations, values, queries) {
+    // 1. 构建邻接表
+    const graph = {};
+    for (let i = 0; i < equations.length; i++) {
+        const [a, b] = equations[i];
+        const val = values[i];
+        if (!graph[a]) graph[a] = [];
+        if (!graph[b]) graph[b] = [];
+        graph[a].push([b, val]);
+        graph[b].push([a, 1 / val]);
+    }
+
+    // 2. DFS 查找路径
+    const dfs = (start, end, visited) => {
+        // 变量不存在，直接返回 -1
+        if (!graph[start] || !graph[end]) return -1.0;
+        // 起点等于终点，结果为 1
+        if (start === end) return 1.0;
+        
+        visited.add(start);
+        for (const [neighbor, weight] of graph[start]) {
+            if (!visited.has(neighbor)) {
+                const res = dfs(neighbor, end, visited);
+                if (res !== -1.0) {
+                    return weight * res;
+                }
+            }
+        }
+        return -1.0;
+    };
+
+    // 3. 处理所有查询
+    const result = [];
+    for (const [c, d] of queries) {
+        const visited = new Set();
+        result.push(dfs(c, d, visited));
+    }
+    return result;
+};

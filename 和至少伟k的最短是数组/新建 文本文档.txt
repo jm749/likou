@@ -1,0 +1,22 @@
+var shortestSubarray = function(nums, k) {
+    const n = nums.length;
+    const preSum = new Array(n + 1).fill(0);
+    // 计算前缀和
+    for(let i = 0; i < n; i++) {
+        preSum[i + 1] = preSum[i] + nums[i];
+    }
+    const deque = []; // 单调递增队列，存preSum下标
+    let minLen = Infinity;
+    for(let i = 0; i <= n; i++) {
+        // 维护单调递增：队尾比当前大，弹出
+        while(deque.length && preSum[i] <= preSum[deque[deque.length - 1]]) {
+            deque.pop();
+        }
+        // 队首满足差值>=k，更新最短长度
+        while(deque.length && preSum[i] - preSum[deque[0]] >= k) {
+            minLen = Math.min(minLen, i - deque.shift());
+        }
+        deque.push(i);
+    }
+    return minLen === Infinity ? -1 : minLen;
+};

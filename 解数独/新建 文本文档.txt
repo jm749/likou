@@ -1,0 +1,52 @@
+/**
+ * @param {character[][]} board
+ * @return {void} Do not return anything, modify board in-place instead.
+ */
+var solveSudoku = function(board) {
+    const dfs = () => {
+        for (let i = 0; i < 9; i++) {
+            for (let j = 0; j < 9; j++) {
+                if (board[i][j] === '.') {
+                    // 尝试1~9
+                    for (let num = 1; num <= 9; num++) {
+                        const char = String(num);
+                        if (isValid(i, j, char)) {
+                            board[i][j] = char;
+                            // 递归填下一格，找到解直接返回true
+                            if (dfs()) return true;
+                            // 回溯
+                            board[i][j] = '.';
+                        }
+                    }
+                    // 1~9都不合法，此路不通
+                    return false;
+                }
+            }
+        }
+        // 没有空白格，填充完成
+        return true;
+    };
+
+    // 校验(i,j)填入c是否合法
+    const isValid = (i, j, c) => {
+        // 检查行
+        for (let col = 0; col < 9; col++) {
+            if (board[i][col] === c) return false;
+        }
+        // 检查列
+        for (let row = 0; row < 9; row++) {
+            if (board[row][j] === c) return false;
+        }
+        // 检查3*3九宫格
+        const boxRow = Math.floor(i / 3) * 3;
+        const boxCol = Math.floor(j / 3) * 3;
+        for (let x = boxRow; x < boxRow + 3; x++) {
+            for (let y = boxCol; y < boxCol + 3; y++) {
+                if (board[x][y] === c) return false;
+            }
+        }
+        return true;
+    };
+
+    dfs();
+};

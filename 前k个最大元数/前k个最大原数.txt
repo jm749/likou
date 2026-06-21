@@ -1,0 +1,68 @@
+/**
+ * @param {number[]} nums
+ * @param {number} k
+ * @return {number[]}
+ */
+var topKFrequent = function(nums, k) {
+    // 1. 统计每个数字的出现频率
+    const freqMap = new Map();
+    for (const num of nums) {
+        freqMap.set(num, (freqMap.get(num) || 0) + 1);
+    }
+
+    // 2. 实现一个最小堆，按频率排序
+    class MinHeap {
+        constructor() {
+            this.heap = [];
+        }
+        push([num, freq]) {
+            this.heap.push([num, freq]);
+            this.bubbleUp(this.heap.length - 1);
+        }
+        pop() {
+            const top = this.heap[0];
+            const last = this.heap.pop();
+            if (this.heap.length > 0) {
+                this.heap[0] = last;
+                this.bubbleDown(0);
+            }
+            return top;
+        }
+        size() {
+            return this.heap.length;
+        }
+        bubbleUp(index) {
+            while (index > 0) {
+                const parent = Math.floor((index - 1) / 2);
+                if (this.heap[parent][1] <= this.heap[index][1]) break;
+                [this.heap[parent], this.heap[index]] = [this.heap[index], this.heap[parent]];
+                index = parent;
+            }
+        }
+        bubbleDown(index) {
+            const last = this.heap.length - 1;
+            while (true) {
+                let left = 2 * index + 1;
+                let right = 2 * index + 2;
+                let smallest = index;
+                if (left <= last && this.heap[left][1] < this.heap[smallest][1]) smallest = left;
+                if (right <= last && this.heap[right][1] < this.heap[smallest][1]) smallest = right;
+                if (smallest === index) break;
+                [this.heap[index], this.heap[smallest]] = [this.heap[smallest], this.heap[index]];
+                index = smallest;
+            }
+        }
+    }
+
+    // 3. 遍历频率表，维护大小为 k 的最小堆
+    const heap = new MinHeap();
+    for (const [num, freq] of freqMap) {
+        heap.push([num, freq]);
+        if (heap.size() > k) {
+            heap.pop();
+        }
+    }
+
+    // 4. 取出堆中元素
+    return heap.heap.map(([num]) => num);
+};

@@ -1,0 +1,21 @@
+/**
+ * @param {number[]} nums
+ * @return {number[]}
+ */
+var nextGreaterElements = function(nums) {
+    const n = nums.length;
+    const res = new Array(n).fill(-1);
+    const stack = [];
+    // 拼接数组模拟环形，遍历长度2n
+    for (let i = 0; i < 2 * n; i++) {
+        const idx = i % n;
+        // 栈顶元素对应数字 < 当前数字，更新答案
+        while (stack.length && nums[stack[stack.length - 1]] < nums[idx]) {
+            const topIdx = stack.pop();
+            res[topIdx] = nums[idx];
+        }
+        // 只压入前n个下标，避免重复处理
+        if (i < n) stack.push(idx);
+    }
+    return res;
+};

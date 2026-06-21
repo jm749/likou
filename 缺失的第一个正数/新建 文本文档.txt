@@ -1,0 +1,23 @@
+/**
+ * @param {number[]} nums
+ * @return {number}
+ */
+var firstMissingPositive = function(nums) {
+    const n = nums.length;
+    for (let i = 0; i < n; i++) {
+        // 当前数字在 [1,n] 且不在正确位置，循环交换到正确下标
+        while (nums[i] >= 1 && nums[i] <= n && nums[nums[i] - 1] !== nums[i]) {
+            const targetIdx = nums[i] - 1;
+            // 交换 nums[i] 和 nums[targetIdx]
+            [nums[i], nums[targetIdx]] = [nums[targetIdx], nums[i]];
+        }
+    }
+    // 寻找第一个不匹配的位置
+    for (let i = 0; i < n; i++) {
+        if (nums[i] !== i + 1) {
+            return i + 1;
+        }
+    }
+    // 1~n 全部存在，缺失 n+1
+    return n + 1;
+};

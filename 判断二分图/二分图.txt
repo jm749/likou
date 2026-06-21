@@ -1,0 +1,33 @@
+/**
+ * @param {number[][]} graph
+ * @return {boolean}
+ */
+var isBipartite = function(graph) {
+    const n = graph.length;
+    // -1 表示未染色，0 和 1 表示两种颜色
+    const color = new Array(n).fill(-1);
+
+    for (let i = 0; i < n; i++) {
+        // 未染色的节点，作为 BFS 起点
+        if (color[i] === -1) {
+            const queue = [i];
+            color[i] = 0; // 初始染成 0 色
+
+            while (queue.length > 0) {
+                const curr = queue.shift();
+                // 遍历当前节点的所有邻居
+                for (const neighbor of graph[curr]) {
+                    if (color[neighbor] === -1) {
+                        // 邻居染成相反的颜色
+                        color[neighbor] = color[curr] ^ 1;
+                        queue.push(neighbor);
+                    } else if (color[neighbor] === color[curr]) {
+                        // 邻居颜色和当前节点相同，不是二分图
+                        return false;
+                    }
+                }
+            }
+        }
+    }
+    return true;
+};

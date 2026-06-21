@@ -1,0 +1,28 @@
+/**
+ * @param {string} s
+ * @return {boolean}
+ */
+var isValid = function(s) {
+    // 括号映射：右括号 -> 左括号
+    const map = {
+        ')': '(',
+        ']': '[',
+        '}': '{'
+    };
+    const stack = [];
+
+    for (const c of s) {
+        if (map[c]) {
+            // 遇到右括号：栈顶必须是对应的左括号
+            if (stack.length === 0 || stack.pop() !== map[c]) {
+                return false;
+            }
+        } else {
+            // 遇到左括号：压入栈
+            stack.push(c);
+        }
+    }
+
+    // 遍历结束后栈必须为空
+    return stack.length === 0;
+};

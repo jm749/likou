@@ -1,0 +1,35 @@
+/**
+ * @param {string} s
+ * @return {string}
+ */
+var decodeString = function(s) {
+    const numStack = [];
+    const strStack = [];
+    let curStr = '';
+    let curNum = 0;
+
+    for (const char of s) {
+        // 数字：拼接多位数
+        if (!isNaN(parseInt(char))) {
+            curNum = curNum * 10 + parseInt(char);
+        }
+        // 左括号，入栈并清空临时变量
+        else if (char === '[') {
+            numStack.push(curNum);
+            strStack.push(curStr);
+            curNum = 0;
+            curStr = '';
+        }
+        // 右括号，出栈计算重复字符串
+        else if (char === ']') {
+            const repeat = numStack.pop();
+            const preStr = strStack.pop();
+            curStr = preStr + curStr.repeat(repeat);
+        }
+        // 普通字母直接拼接
+        else {
+            curStr += char;
+        }
+    }
+    return curStr;
+};

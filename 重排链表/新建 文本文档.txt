@@ -1,0 +1,45 @@
+/**
+ * Definition for singly-linked list.
+ * function ListNode(val, next) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.next = (next===undefined ? null : next)
+ * }
+ */
+/**
+ * @param {ListNode} head
+ * @return {void} Do not return anything, modify head in-place instead.
+ */
+var reorderList = function(head) {
+    if (!head || !head.next) return;
+
+    // 1. 快慢指针找到中点
+    let slow = head, fast = head;
+    while (fast.next && fast.next.next) {
+        slow = slow.next;
+        fast = fast.next.next;
+    }
+    // 拆分前后两段
+    let mid = slow.next;
+    slow.next = null;
+
+    // 2. 反转后半段链表
+    let prev = null, cur = mid;
+    while (cur) {
+        const nxt = cur.next;
+        cur.next = prev;
+        prev = cur;
+        cur = nxt;
+    }
+    let back = prev; // 后半段反转后的头
+
+    // 3. 交替合并两段
+    let front = head;
+    while (back) {
+        const fNext = front.next;
+        const bNext = back.next;
+        front.next = back;
+        back.next = fNext;
+        front = fNext;
+        back = bNext;
+    }
+};

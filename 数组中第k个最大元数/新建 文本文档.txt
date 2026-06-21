@@ -1,0 +1,39 @@
+/**
+ * @param {number[]} nums
+ * @param {number} k
+ * @return {number}
+ */
+var findKthLargest = function(nums, k) {
+    // 第k大元素等价于排序后索引为 nums.length - k 的元素
+    const targetIndex = nums.length - k;
+
+    const quickSelect = (left, right) => {
+        // 选择基准并分区
+        const pivotIndex = partition(nums, left, right);
+        if (pivotIndex === targetIndex) {
+            return nums[pivotIndex];
+        } else if (pivotIndex < targetIndex) {
+            // 目标在右半部分
+            return quickSelect(pivotIndex + 1, right);
+        } else {
+            // 目标在左半部分
+            return quickSelect(left, pivotIndex - 1);
+        }
+    };
+
+    const partition = (arr, left, right) => {
+        const pivot = arr[right]; // 选最右边为基准
+        let i = left;
+        for (let j = left; j < right; j++) {
+            if (arr[j] <= pivot) {
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+                i++;
+            }
+        }
+        // 把基准放到正确位置
+        [arr[i], arr[right]] = [arr[right], arr[i]];
+        return i;
+    };
+
+    return quickSelect(0, nums.length - 1);
+};

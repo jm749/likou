@@ -1,0 +1,38 @@
+var MyStack = function() {
+    this.queue = []; // 用数组模拟队列，shift出队首，push入队尾
+};
+
+/** 
+ * @param {number} x
+ * @return {void}
+ */
+MyStack.prototype.push = function(x) {
+    this.queue.push(x);
+    // 把前面旧元素挪到新元素后面
+    let len = this.queue.length;
+    for(let i = 0; i < len - 1; i++) {
+        let front = this.queue.shift();
+        this.queue.push(front);
+    }
+};
+
+/**
+ * @return {number}
+ */
+MyStack.prototype.pop = function() {
+    return this.queue.shift();
+};
+
+/**
+ * @return {number}
+ */
+MyStack.prototype.top = function() {
+    return this.queue[0];
+};
+
+/**
+ * @return {boolean}
+ */
+MyStack.prototype.empty = function() {
+    return this.queue.length === 0;
+};
